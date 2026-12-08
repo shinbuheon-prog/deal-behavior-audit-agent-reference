@@ -7,6 +7,10 @@ description: 검증을 통과한 발견 사항으로 영업 행동 감사 리포
 
 입력은 `data/findings.json` 과 `data/verdicts.json` 뿐입니다. 새 분석은 하지 않고 **조립과 표기 점검**만 합니다.
 
+## 조립 전 게이트
+
+`python3 scripts/validate.py data` 가 통과해야 조립을 시작한다. 실패하면 오류를 해당 단계(수집·분석·검증)로 되돌린다. 통과하면 `python3 scripts/build_report.py data report.md` 로 뼈대(반려 제외·약화 치환·coverage 절)를 만들고, 관점별 요지·총괄·결론 상자는 그 위에 작성한다.
+
 ## 선별
 
 - 판정이 `반려` 인 발견 사항은 본문에서 뺀다. 부록 "제외된 주장"에 ID와 사유를 한 줄로 남긴다.

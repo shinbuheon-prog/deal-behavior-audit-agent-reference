@@ -1,0 +1,51 @@
+[
+  {
+    "id": "F-06-01",
+    "lens": 6,
+    "tag": "strength",
+    "claim": "같은 상대(예산 담당 A)에게 보낸 두 번의 독촉 중 선택지 2개·자기 쪽 기한·거절 허용을 갖춘 문면(T+18일)만 7분 안에 회신을 얻었고, 기한을 상대에게 요구한 문면(T+0일)은 무응답이었다.",
+    "evidence_ids": ["E-M-0012", "E-M-0031", "E-M-0032"],
+    "evidence_grade": "quote",
+    "claim_type": "correlation",
+    "metric_refs": ["reapproach_response"],
+    "confidence": "medium",
+    "alternative_explanation": "두 번째 발송 시점에 상대의 내부 검토가 마침 끝났을 가능성",
+    "pair_with": "F-06-02"
+  },
+  {
+    "id": "F-06-02",
+    "lens": 6,
+    "tag": "blindspot",
+    "claim": "자기 쪽 기한 선언이 빠진 재접근 메일 3건은 모두 상대 회신이 없었다(0/3).",
+    "evidence_ids": ["E-M-0044", "E-M-0045", "E-M-0046"],
+    "evidence_grade": "aggregate",
+    "claim_type": "correlation",
+    "metric_refs": ["reapproach_response"],
+    "confidence": "medium",
+    "alternative_explanation": "해당 상대가 처음부터 관심이 낮았을 가능성",
+    "pair_with": "F-06-01"
+  },
+  {
+    "id": "F-05-04",
+    "lens": 5,
+    "tag": "drift",
+    "claim": "팔로업 캘린더 3건이 모두 종결 규칙(완료 시 삭제)을 지키지 않은 채 남아 있다(3/3).",
+    "evidence_ids": ["E-C-0020", "E-C-0021", "E-C-0031"],
+    "evidence_grade": "aggregate",
+    "claim_type": "correlation",
+    "metric_refs": ["followup_open_count"],
+    "confidence": "low",
+    "alternative_explanation": "팔로업 관리를 다른 도구로 옮겼을 가능성(수집 범위 밖)"
+  },
+  {
+    "id": "F-01-09",
+    "lens": 1,
+    "tag": "not_applicable",
+    "claim": "해당 없음 — 체결까지 간 건이 1건뿐이라 결착 건과 정체 건의 비교쌍을 만들 수 없다.",
+    "evidence_ids": ["E-M-0003"],
+    "evidence_grade": "none",
+    "claim_type": "descriptive",
+    "confidence": "low",
+    "alternative_explanation": "기간을 넓히면 비교쌍이 생길 수 있음"
+  }
+]

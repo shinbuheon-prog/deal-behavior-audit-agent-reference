@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence.schema.json",
+  "title": "EvidenceLine",
+  "description": "data/evidence.jsonl 의 한 줄.",
+  "type": "object",
+  "required": ["id", "source", "ts", "speaker", "thread", "quote"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^E-[MCD]-[0-9]{4}$" },
+    "source": { "type": "string", "enum": ["mail", "calendar", "drive"] },
+    "ts": { "type": "string", "format": "date-time" },
+    "speaker": { "type": "string", "enum": ["subject", "counterpart"] },
+    "counterpart_role": {
+      "type": "string",
+      "enum": ["budget_owner", "practitioner", "technical", "introducer", "partner", "internal", "unknown"]
+    },
+    "thread": { "type": "string", "minLength": 1 },
+    "raw": { "type": "string", "description": "data/raw/ 아래 저장본 경로" },
+    "quote": { "type": "string", "minLength": 1, "description": "원문 그대로. 수정 금지." },
+    "quote_ko": { "type": "string" },
+    "lang": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  }
+}

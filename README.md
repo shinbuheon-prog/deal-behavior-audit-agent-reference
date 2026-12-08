@@ -33,6 +33,7 @@
 │   └── audit-report-builder/     # 리포트 조립(구조·증거카드·총괄)
 ├── docs/
 │   ├── ARCHITECTURE.md           # 파이프라인과 역할 분담
+│   ├── DIAGRAMS.md               # 신뢰 경계 시퀀스·파일 계약도·관점×지표×스킬 매핑
 │   ├── LENSES.md                 # 8개 관점의 질문·지표·판정 기준
 │   ├── DATA_SOURCES.md           # Gmail/Calendar/Drive 매핑과 지표 사전
 │   ├── EVIDENCE_RULES.md         # 인용·추정·인과 표기 규칙
@@ -41,9 +42,17 @@
 ├── templates/
 │   ├── report-skeleton.md        # 리포트 골격
 │   ├── evidence-card.md          # 증거 카드 1장의 형식
-│   └── finding.schema.json       # 발견 사항 1건의 JSON 스키마
+│   ├── scope.schema.json         # 감사 범위·동의
+│   ├── evidence.schema.json      # evidence.jsonl 한 줄
+│   ├── metrics.schema.json       # coverage + 지표
+│   ├── finding.schema.json       # 발견 사항 1건
+│   └── verdicts.schema.json      # 검증 판정
+├── scripts/
+│   ├── validate.py               # 스키마 + 교차 규칙 검증 (조립 전 게이트)
+│   └── build_report.py           # findings+verdicts → 리포트 뼈대 (반려 제외·약화 치환)
 ├── examples/
-│   └── fictional-findings.md     # 가상 데이터로 만든 발견 사항 예시
+│   ├── fictional-findings.md     # 가상 데이터로 만든 발견 사항 예시
+│   └── fixture/                  # 가상 데이터 한 세트 (scope→verdicts→report.sample.md)
 └── data/                         # 수집 결과 작업 폴더 (git 추적 제외)
 ```
 
@@ -103,6 +112,19 @@
 | 보낸 메일 | Gmail 또는 메일 export(mbox/eml) | `data/inputs/mail/` 에 export를 두고 수집 |
 | 일정 | Google Calendar 또는 ics | `data/inputs/calendar/*.ics` |
 | 자료 폴더 | Google Drive 또는 로컬 폴더 목록 | `data/inputs/files.txt` |
+
+### 가상 데이터로 먼저 돌려 보기
+
+외부 연결 없이 구조가 동작하는지 확인할 수 있습니다.
+
+```bash
+pip install jsonschema                 # 없어도 교차 규칙은 검사됨
+python3 scripts/validate.py            # examples/fixture 검증 → OK
+python3 scripts/build_report.py        # examples/fixture/report.sample.md 생성
+python3 scripts/validate.py data       # 실제 실행 결과(data/)를 조립 전에 검증
+```
+
+`validate.py` 가 실패하면(증거 ID 누락, 판정 없는 발견 사항, 비교쌍 상호 참조 오류 등) 리포트를 조립하지 않는 것이 규칙입니다.
 
 ### 구조만 복제
 

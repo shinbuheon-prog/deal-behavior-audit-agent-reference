@@ -1,0 +1,16 @@
+{
+  "coverage": {
+    "mail": { "listed": 40, "body_read": 6, "failed": 0 },
+    "calendar": { "listed": 60, "failed": 0 }
+  },
+  "metrics": [
+    { "definition_id": "reapproach_response", "value": "7min", "unit": "min",
+      "evidence_ids": ["E-M-0031", "E-M-0032"], "note": "T-017 second nudge (all three elements present)" },
+    { "definition_id": "reapproach_response", "value": "1/3", "numerator": 1, "denominator": 3,
+      "evidence_ids": ["E-M-0044", "E-M-0045", "E-M-0046", "E-M-0049"],
+      "note": "reapproach mails without a self-declared deadline; one mail reply (E-M-0049)" },
+    { "definition_id": "followup_open_count", "value": "3/3", "numerator": 3, "denominator": 3,
+      "evidence_ids": ["E-C-0020", "E-C-0021", "E-C-0031"],
+      "note": "all follow-up entries still open despite 'delete when done' rule" }
+  ]
+}

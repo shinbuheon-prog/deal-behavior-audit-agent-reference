@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "metrics.schema.json",
+  "title": "Metrics",
+  "description": "data/metrics.json — coverage 와 지표 목록. 지표 ID는 docs/DATA_SOURCES.md 지표 사전의 키.",
+  "type": "object",
+  "required": ["coverage", "metrics"],
+  "additionalProperties": false,
+  "properties": {
+    "coverage": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["listed", "failed"],
+        "properties": {
+          "listed": { "type": "integer", "minimum": 0 },
+          "body_read": { "type": "integer", "minimum": 0 },
+          "failed": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["definition_id", "value"],
+        "additionalProperties": false,
+        "properties": {
+          "definition_id": {
+            "type": "string",
+            "enum": [
+              "resp_latency", "first_to_meeting_days", "post_meeting_memo", "quote_to_next_touch",
+              "silence_days", "second_touch_to_nonresponders", "unanswered_inbound",
+              "stated_followup_executed", "reapproach_response", "concession_order", "rule_vs_quote",
+              "stall_stage_dist", "proposal_delta", "opening_type_progress", "phrase_freq",
+              "conclusion_position", "attendee_by_stage", "self_vs_escalate", "lead_block_by_role",
+              "figure_bias", "comparison_asset", "tag_usage_rate", "followup_open_count",
+              "empty_folder_count"
+            ]
+          },
+          "value": {},
+          "numerator": { "type": "number" },
+          "denominator": { "type": "number" },
+          "unit": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string", "pattern": "^E-[MCD]-[0-9]{4}$" } },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

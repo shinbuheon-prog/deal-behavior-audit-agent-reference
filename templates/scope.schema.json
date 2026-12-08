@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scope.schema.json",
+  "title": "Scope",
+  "description": "data/scope.json — auditor가 확정하는 감사 범위.",
+  "type": "object",
+  "required": ["subject", "from", "to", "sources", "as_of", "consent"],
+  "additionalProperties": false,
+  "properties": {
+    "subject": { "type": "string", "minLength": 1 },
+    "from": { "type": "string", "format": "date" },
+    "to": { "type": "string", "format": "date" },
+    "as_of": { "type": "string", "format": "date" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "enum": ["mail", "calendar", "drive"] }
+    },
+    "internal_domains": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "내부/외부 상대 구분용. 실도메인은 로컬 data/ 에서만 쓴다."
+    },
+    "consent": {
+      "type": "object",
+      "required": ["type", "confirmed"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["self", "delegated"] },
+        "confirmed": { "const": true }
+      }
+    }
+  }
+}

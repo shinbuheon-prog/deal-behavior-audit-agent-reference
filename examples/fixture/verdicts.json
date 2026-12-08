@@ -1,0 +1,27 @@
+[
+  {
+    "finding_id": "F-06-01",
+    "verdict": "confirmed",
+    "checks": { "evidence_exists": true, "numbers_reproduced": true, "counterexample": null, "notation_ok": true },
+    "alternative_explanation": "발송 시점의 우연 가능성은 남지만 주장이 상관으로만 서술되어 있다"
+  },
+  {
+    "finding_id": "F-06-02",
+    "verdict": "weakened",
+    "checks": { "evidence_exists": true, "numbers_reproduced": false, "counterexample": "E-M-0049", "notation_ok": true },
+    "alternative_explanation": "회신은 있었으나 내용은 보류성 인사였을 가능성",
+    "suggested_rewrite": "자기 쪽 기한 선언이 빠진 재접근 메일 3건 중 메일 회신이 확인된 것은 1건이며(1/3), 그 회신도 확답이 아니었다."
+  },
+  {
+    "finding_id": "F-05-04",
+    "verdict": "weakened",
+    "checks": { "evidence_exists": true, "numbers_reproduced": true, "counterexample": null, "notation_ok": true },
+    "alternative_explanation": "표본이 3건뿐이라 사용 곡선을 판단할 수 없다",
+    "suggested_rewrite": "팔로업 캘린더 3건이 모두 종결되지 않은 채 남아 있다(3/3). 표본 부족으로 운영 중단 여부는 판정하지 않는다."
+  },
+  {
+    "finding_id": "F-01-09",
+    "verdict": "confirmed",
+    "checks": { "evidence_exists": true, "numbers_reproduced": true, "counterexample": null, "notation_ok": true }
+  }
+]

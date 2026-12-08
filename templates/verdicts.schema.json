@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verdicts.schema.json",
+  "title": "Verdicts",
+  "description": "data/verdicts.json — evidence-verifier 의 판정 배열.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["finding_id", "verdict", "checks"],
+    "additionalProperties": false,
+    "properties": {
+      "finding_id": { "type": "string", "pattern": "^F-[0-9]{2}-[0-9]{2}$" },
+      "verdict": { "type": "string", "enum": ["confirmed", "weakened", "rejected"] },
+      "checks": {
+        "type": "object",
+        "required": ["evidence_exists", "numbers_reproduced", "notation_ok"],
+        "additionalProperties": false,
+        "properties": {
+          "evidence_exists": { "type": "boolean" },
+          "numbers_reproduced": { "type": "boolean" },
+          "counterexample": { "type": ["string", "null"], "pattern": "^E-[MCD]-[0-9]{4}$" },
+          "notation_ok": { "type": "boolean" }
+        }
+      },
+      "alternative_explanation": { "type": "string" },
+      "suggested_rewrite": { "type": "string" }
+    },
+    "allOf": [
+      {
+        "if": { "properties": { "verdict": { "const": "weakened" } } },
+        "then": { "required": ["suggested_rewrite"] }
+      }
+    ]
+  }
+}
