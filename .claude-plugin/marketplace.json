@@ -1,0 +1,13 @@
+{
+  "name": "deal-behavior-audit-agent-reference",
+  "owner": {
+    "name": "shinbuheon-prog"
+  },
+  "plugins": [
+    {
+      "name": "deal-behavior-audit",
+      "source": "./",
+      "description": "商談行動カルテ: 8-lens deal behavior audit built from primary records, with an independent verifier."
+    }
+  ]
+}

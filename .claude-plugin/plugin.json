@@ -1,0 +1,17 @@
+{
+  "name": "deal-behavior-audit",
+  "version": "0.1.0",
+  "description": "Audit a salesperson's deal behavior from primary records (sent mail, calendar, asset folders) across 8 lenses, with an independent verifier and strict evidence labeling.",
+  "author": {
+    "name": "shinbuheon-prog"
+  },
+  "license": "MIT",
+  "keywords": [
+    "sales",
+    "behavior-audit",
+    "agent",
+    "skills",
+    "reference",
+    "evidence-based"
+  ]
+}
